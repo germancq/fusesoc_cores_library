@@ -1,0 +1,68 @@
+CAPI=2:
+
+name : ::ascon_processing_ciphertext_phase:0
+description : ascon_ciphertext_phase
+
+targets:
+  default:
+    filesets: 
+      - rtl
+
+  sim : 
+    flow : sim
+    flow_options :
+      tool : verilator 
+      verilator_options : [-Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-SELRANGE]
+      cocotb_module : ascon_processing_ciphertext_phase_test
+      timescale : 1ns/1ns
+      vcs_options : [-timescale=1ns/1ns]
+    filesets : [rtl ,cocotb]  
+    toplevel : processing_ciphertext_phase 
+    parameters :
+      - rate=16
+      - a=12
+      - b=8
+
+parameters :
+  rate :
+    datatype : int
+    paramtype : vlogparam
+  a :
+    datatype : int
+    paramtype : vlogparam
+  b :
+    datatype : int
+    paramtype : vlogparam
+
+
+filesets:
+  cocotb :
+    files :
+      - ecb_mode/cocotb/ascon_processing_ciphertext_phase_test.py : {file_type : user, copyto : .}
+      - ecb_mode/python/ascon.py : {file_type : user, copyto : .}
+    depend :
+      - vlog_tb_utils
+
+
+  rtl:
+    file_type: systemVerilogSource
+    files: 
+      - ecb_mode/hdl/processing_ciphertext_phase.sv      
+    depend:
+      - register
+
+provider:
+    name: github
+    user: germancq
+    repo: ascon_block_cipher
+    version: develop
+
+
+
+
+
+
+
+
+
+
