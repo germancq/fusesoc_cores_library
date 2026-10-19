@@ -37,12 +37,6 @@ parameters :
   version :
     datatype : int
     paramtype : vlogparam
-  a_len :
-    datatype : int
-    paramtype : vlogparam
-  plaintext_len :
-    datatype : int
-    paramtype : vlogparam
 
 filesets:
 
@@ -50,9 +44,9 @@ filesets:
      file_type: systemVerilogSource
      files:
        - wb_ascon/without_interface/hdl/wb_ascon.sv
+       - wb_ascon/without_interface/hdl/ascon_wb_bridge.sv
      depend:
-       - block_cipher_wb_bridge
-       - ascon
+       - ascon_dev
 
 
 provider:
