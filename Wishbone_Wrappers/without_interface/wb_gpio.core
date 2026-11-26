@@ -1,0 +1,29 @@
+CAPI=2:
+
+name : ::wb_gpio:1
+description : wb_gpio 
+
+
+targets:
+  default:
+    filesets:
+      - rtl
+
+
+filesets:
+
+  rtl:
+    file_type: systemVerilogSource
+    files:
+      - wb_gpio/without_interface/hdl/wb_gpio.sv
+    depend:
+      - register
+
+
+provider :
+  name : github
+  user : germancq
+  repo : Wishbone_Wrappers
+  version : main
+
+

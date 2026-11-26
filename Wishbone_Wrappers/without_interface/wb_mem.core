@@ -1,0 +1,29 @@
+CAPI=2:
+
+name : ::wb_mem:1
+description : wb_mem 
+
+
+targets:
+  default:
+    filesets:
+      - rtl
+
+
+filesets:
+
+  rtl:
+    file_type: systemVerilogSource
+    files:
+      - wb_mem/without_interface/hdl/wb_mem.sv
+    depend:
+      - memory_module
+
+
+provider :
+  name : github
+  user : germancq
+  repo : Wishbone_Wrappers
+  version : main
+
+
